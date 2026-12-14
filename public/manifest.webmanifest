@@ -1,0 +1,19 @@
+{
+  "name": "Kelo ID",
+  "short_name": "Kelo ID",
+  "description": "Vérification d'identité et connexion rapide pour Kelo Social",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6fb",
+  "theme_color": "#6757ff",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "https://kelosocial.sirv.com/logoid.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
