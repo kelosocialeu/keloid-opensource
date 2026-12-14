@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getSession } from "@/lib/session";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import styles from "./home.module.css";
 
 export const dynamic = "force-dynamic";
 
