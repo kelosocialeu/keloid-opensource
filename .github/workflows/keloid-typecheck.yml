@@ -1,4 +1,4 @@
-name: Kelo ID TypeScript validation
+name: Identity Open Source TypeScript validation
 
 on:
   push:
