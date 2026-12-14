@@ -1,0 +1,57 @@
+name: Kelo ID static interface locales
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**/*.tsx"
+      - "components/**/*.tsx"
+      - "lib/i18n.ts"
+      - "scripts/i18n/**"
+      - ".github/workflows/keloid-static-locales.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keloid-static-locales
+  cancel-in-progress: false
+
+jobs:
+  locales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Extract French interface source
+        run: node scripts/i18n/extract-source.mjs
+
+      - name: Generate static locale files
+        run: node scripts/i18n/generate-static-locales.mjs
+
+      - name: Commit generated locale progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/locales
+          if git diff --cached --quiet; then
+            echo "No locale changes to commit."
+          else
+            git commit -m "Update Kelo ID static interface locales"
+            git push origin HEAD:main
+          fi
+
+      - name: Verify all 80 locales are complete
+        run: node scripts/i18n/check-locales.mjs
