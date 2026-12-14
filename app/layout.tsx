@@ -11,29 +11,10 @@ import { getSession } from "@/lib/session";
 import { DEFAULT_LOCALE, RTL_LOCALES, isSupportedLocale, localeFromGeo } from "@/lib/i18n";
 import "./globals.css";
 
-const KELO_ID_LOGO = "https://kelosocial.sirv.com/logoid.png";
-
 export const metadata: Metadata = {
-  title: { default: "Kelo ID", template: "%s | Kelo ID" },
-  description: "Vérification d'identité et connexion rapide pour Kelo Social",
+  title: { default: "Identity", template: "%s | Identity" },
+  description: "Open-source identity verification and AT Protocol sign-in.",
   manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [{ url: KELO_ID_LOGO, type: "image/png" }],
-    shortcut: KELO_ID_LOGO,
-    apple: [{ url: KELO_ID_LOGO, type: "image/png" }],
-  },
-  openGraph: {
-    title: "Kelo ID",
-    description: "Vérification d'identité et connexion rapide pour Kelo Social",
-    images: [KELO_ID_LOGO],
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Kelo ID",
-    description: "Vérification d'identité et connexion rapide pour Kelo Social",
-    images: [KELO_ID_LOGO],
-  },
 };
 
 export const viewport: Viewport = {
@@ -47,35 +28,18 @@ async function initialLanguage() {
   const cookieStore = await cookies();
   const stored = cookieStore.get("keloid-language")?.value;
   if (isSupportedLocale(stored)) return { locale: stored, automatic: false };
-
   const requestHeaders = await headers();
-  const country =
-    requestHeaders.get("x-vercel-ip-country") ||
-    requestHeaders.get("cf-ipcountry") ||
-    requestHeaders.get("x-country-code") ||
-    requestHeaders.get("x-geo-country");
-  const region =
-    requestHeaders.get("x-vercel-ip-country-region") ||
-    requestHeaders.get("x-region-code") ||
-    requestHeaders.get("x-geo-region");
+  const country = requestHeaders.get("x-vercel-ip-country") || requestHeaders.get("cf-ipcountry") || requestHeaders.get("x-country-code") || requestHeaders.get("x-geo-country");
+  const region = requestHeaders.get("x-vercel-ip-country-region") || requestHeaders.get("x-region-code") || requestHeaders.get("x-geo-region");
   const browserLocale = requestHeaders.get("accept-language")?.split(",")[0] ?? null;
-
-  return {
-    locale: localeFromGeo(country, region, browserLocale) ?? DEFAULT_LOCALE,
-    automatic: true,
-  };
+  return { locale: localeFromGeo(country, region, browserLocale) ?? DEFAULT_LOCALE, automatic: true };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = getSession();
   const language = await initialLanguage();
-
   return (
-    <html
-      lang={language.locale}
-      dir={RTL_LOCALES.has(language.locale) ? "rtl" : "ltr"}
-      suppressHydrationWarning
-    >
+    <html lang={language.locale} dir={RTL_LOCALES.has(language.locale) ? "rtl" : "ltr"} suppressHydrationWarning>
       <body>
         <KeloIdLanguageProvider initialLocale={language.locale} initialAutomatic={language.automatic}>
           <div className="shell">
