@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function middleware(_request: NextRequest) {
   const response = NextResponse.next();
-
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -11,27 +10,8 @@ export function middleware(request: NextRequest) {
   response.headers.set("X-Permitted-Cross-Domain-Policies", "none");
   response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
-
-  if (process.env.NODE_ENV === "production") {
-    response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  }
-
-  const origin = request.headers.get("origin");
-  if (origin && request.method !== "GET" && request.method !== "HEAD" && request.nextUrl.pathname.startsWith("/api/")) {
-    try {
-      const url = new URL(origin);
-      const allowed = url.protocol === "https:" && (url.hostname === "kelo-id.eu" || url.hostname === "www.kelo-id.eu");
-      if (!allowed) {
-        return NextResponse.json({ error: "Origine non autorisée" }, { status: 403 });
-      }
-    } catch {
-      return NextResponse.json({ error: "Origine non autorisée" }, { status: 403 });
-    }
-  }
-
+  if (process.env.NODE_ENV === "production") response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   return response;
 }
 
-export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
-};
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };
