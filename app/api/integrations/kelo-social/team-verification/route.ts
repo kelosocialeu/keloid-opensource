@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       body: action === "approve"
         ? "L’équipe Kelo Social a vérifié votre compte. Votre statut Kelo ID est synchronisé : aucun code Kelo ID n’est nécessaire."
         : "L’équipe Kelo Social a retiré la vérification associée à votre compte.",
-      url: "https://kelo-id.eu/",
+      url: process.env.NEXT_PUBLIC_APP_URL || "/",
       kind: action === "approve" ? "verification_approved" : "system",
       target_scope: "did",
       target_did: did,
