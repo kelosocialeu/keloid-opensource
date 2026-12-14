@@ -7,7 +7,13 @@ android {
     namespace = "eu.keloid.app"
     compileSdk = 35
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
+        val identityBaseUrl = (project.findProperty("identityBaseUrl") as String?) ?: "https://your-instance.example"
+        buildConfigField("String", "IDENTITY_BASE_URL", "\"$identityBaseUrl\"")
         applicationId = "eu.keloid.app"
         minSdk = 26
         targetSdk = 35
