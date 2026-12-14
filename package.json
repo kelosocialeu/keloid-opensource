@@ -1,7 +1,7 @@
 {
-  "name": "kelo-id",
+  "name": "identity-opensource",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
