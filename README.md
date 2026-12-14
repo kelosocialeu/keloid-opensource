@@ -1,128 +1,80 @@
-# Kelo ID
+# Identity — Open-source
 
-Application de vérification d’identité pour Kelo Social.
+Application indépendante de vérification d’identité et de connexion AT Protocol, basée sur le code source du projet Kelo ID.
 
-## Fonctionnalités
+Cette version ne contient pas le panneau d’administration ni le programme développeurs d’origine. Elle ne contient aucune clé, aucun identifiant de connexion ni aucune donnée d’infrastructure Supabase appartenant au projet source. Chaque instance doit configurer ses propres services.
 
-- connexion avec un compte AT Protocol ;
-- statut retrouvé automatiquement sur tous les appareils grâce au DID ;
-- deux méthodes de vérification manuelle ;
-- vidéo avec geste aléatoire ;
-- panneau administrateur ;
-- nouvelle demande autorisée après un refus ;
-- code à usage unique pour débloquer Kelo Social ;
-- QR à usage unique pour la liaison ou la connexion rapide ;
-- autorisation OAuth Kelo PDS par QR depuis le parcours de connexion AT Protocol, avec confirmation explicite dans Kelo ID ;
-- stockage privé Supabase ;
-- suppression des documents et vidéos après la décision ;
-- interface mobile proche d’une application native.
+## Fonctionnalités conservées
 
-## 1. Créer le projet Supabase
+- Connexion à un compte AT Protocol.
+- Session chiffrée côté serveur.
+- Vérification manuelle et vérification d’organisations.
+- Vérification NFC sur les appareils compatibles.
+- QR code de liaison et de connexion, selon les intégrations configurées.
+- Interface web responsive et application Android native.
 
-1. Créez un projet Supabase.
-2. Ouvrez **SQL Editor**.
-3. Copiez et exécutez entièrement `supabase/schema.sql`.
-4. Vérifiez que le bucket privé `kelo-id-private` existe dans Storage.
+## Prérequis
 
-## 2. Déployer sur Vercel
+- Node.js 24.12 ou version ultérieure.
+- Un projet Supabase personnel.
+- Un bucket Supabase Storage privé.
+- Les intégrations facultatives que vous choisissez d’activer.
 
-Importez le dépôt `kelosocialeu/keloid` dans Vercel puis ajoutez :
-
-```env
-NEXT_PUBLIC_APP_URL=https://votre-domaine-kelo-id
-NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
-SESSION_SECRET=une-cle-aleatoire-de-plus-de-32-caracteres
-ADMIN_DIDS=did:plc:did-administrateur
-KELO_SOCIAL_SHARED_SECRET=une-autre-cle-tres-longue
-KELO_SOCIAL_URL=https://kelosocial.eu
-KELO_PDS_URL=https://pds.kelosocial.eu
-KELO_PDS_API_KEY=la_meme_cle_que_PDS_KELO_ID_API_KEY_sur_le_PDS
-IDENTITY_FILES_BUCKET=kelo-id-private
-```
-
-`SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET` et `KELO_SOCIAL_SHARED_SECRET` ne doivent jamais être préfixées par `NEXT_PUBLIC_`.
-
-## 3. Connexion AT Protocol
-
-L’utilisateur fournit :
-
-- son handle ou son adresse e-mail ;
-- un mot de passe d’application ;
-- l’URL de son PDS.
-
-Le mot de passe n’est jamais enregistré. La session AT Protocol est chiffrée avec AES-256-GCM afin de permettre la connexion rapide par QR sur Kelo Social.
-
-## 4. API serveur-à-serveur pour Kelo Social
-
-La connexion QR OAuth de Kelo PDS utilise les variables serveur `KELO_PDS_URL` et `KELO_PDS_API_KEY`. `KELO_PDS_API_KEY` doit être identique à `PDS_KELO_ID_API_KEY` sur le PDS. Cette clé reste exclusivement côté serveur et n’est jamais envoyée au navigateur. Aucun secret supplémentaire n’est nécessaire.
-
-Toutes les requêtes doivent contenir :
-
-```http
-x-kelo-secret: VALEUR_DE_KELO_SOCIAL_SHARED_SECRET
-```
-
-### Créer un QR
-
-```http
-POST /api/integrations/kelo-social/challenges
-Content-Type: application/json
-
-{
-  "purpose": "kelo_social_verification"
-}
-```
-
-Ou pour la connexion rapide :
-
-```json
-{
-  "purpose": "kelo_social_login",
-  "clientState": "valeur-anti-csrf-de-kelo-social"
-}
-```
-
-La réponse contient `qrPayload`, à afficher sous forme de QR dans Kelo Social.
-
-### Vérifier le statut du QR
-
-```http
-GET /api/integrations/kelo-social/challenges?id=UUID_DU_CHALLENGE
-```
-
-Kelo Social peut interroger cette route toutes les deux secondes. Dès que l’utilisateur confirme dans Kelo ID, la réponse contient son DID. Pour un QR de connexion, la réponse contient aussi la session AT Protocol chiffrée puis déchiffrée côté serveur Kelo ID.
-
-Le challenge est consommé une seule fois.
-
-### Consommer un code
-
-```http
-POST /api/integrations/kelo-social/codes/redeem
-Content-Type: application/json
-
-{
-  "code": "ABCD-EFGH-JKLM"
-}
-```
-
-La réponse contient le DID vérifié. Le code devient immédiatement inutilisable.
-
-## 5. Règles importantes
-
-- Le DID est l’identité permanente de l’utilisateur.
-- Le QR et le code sont deux options séparées.
-- Une liaison réussie n’est jamais redemandée.
-- Une demande refusée peut être recommencée.
-- Les documents et vidéos sont supprimés du Storage après acceptation ou refus.
-- Les métadonnées et décisions restent dans l’historique d’audit.
-
-## Développement local
+## Installation
 
 ```bash
+git clone https://github.com/kelosocialeu/keloid-opensource.git
+cd keloid-opensource
 npm install
+cp .env.example .env.local
+```
+
+Renseignez ensuite vos propres variables dans `.env.local`. Ne publiez jamais ce fichier et ne placez aucune clé secrète dans une variable `NEXT_PUBLIC_*`.
+
+### Variables principales
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
+SESSION_SECRET=GENERATE_A_RANDOM_SECRET_OF_AT_LEAST_32_CHARACTERS
+IDENTITY_FILES_BUCKET=identity-files
+```
+
+Exécutez le schéma SQL fourni dans `supabase/schema.sql` depuis le SQL Editor de votre propre projet Supabase. Appliquez également les migrations SQL correspondant aux fonctionnalités que vous activez. Créez un bucket Storage privé et utilisez le même nom dans `IDENTITY_FILES_BUCKET`.
+
+### Intégrations facultatives
+
+Les intégrations externes sont désactivables ou configurables par chaque instance. Les valeurs suivantes sont des exemples vides : renseignez uniquement les services que vous exploitez.
+
+```env
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-120b
+FIREBASE_SERVICE_ACCOUNT_JSON=
+FIREBASE_PROJECT_ID=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
+KELO_SOCIAL_SHARED_SECRET=
+KELO_SOCIAL_URL=
+KELO_PDS_URL=
+KELO_PDS_API_KEY=
+```
+
+Les clés de service Supabase, les secrets de session, les clés Firebase et les secrets d’intégration doivent rester exclusivement côté serveur.
+
+## Démarrage local
+
+```bash
 npm run dev
 ```
 
-Puis ouvrez `http://localhost:3000`.
+Ouvrez ensuite http://localhost:3000.
+
+## Android
+
+Le projet Android se trouve dans `native/android`. Ouvrez ce dossier dans Android Studio. Consultez son README pour les prérequis NFC et la compilation.
+
+## Licence
+
+Le dépôt inclut un fichier `LICENSE` MIT. Consultez-le pour connaître les conditions de réutilisation et de redistribution.
