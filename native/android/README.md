@@ -1,6 +1,6 @@
-# Kelo ID Android
+# Identity Android
 
-Application Android native qui charge Kelo ID dans un WebView et expose le pont `window.KeloIdNfc` au site `https://kelo-id.eu`.
+Application Android native qui charge votre instance dans un WebView et expose le pont `window.KeloNativeNfc` au site `l’URL configurée`.
 
 ## Ouvrir dans Android Studio
 
@@ -30,7 +30,7 @@ L'APK de test est produit dans :
 
 `app/build/outputs/apk/debug/app-debug.apk`
 
-## NFC
+## Configurer l’instance\n\nAjoutez la propriété Gradle `identityBaseUrl` dans `~/.gradle/gradle.properties` ou dans le fichier `gradle.properties` local :\n\n```properties\nidentityBaseUrl=https://votre-domaine.example\n```\n\nL’application n’est plus liée à un domaine précis.\n\n## NFC
 
 Le manifeste demande `android.permission.NFC` et le matériel NFC reste optionnel afin que l'application puisse aussi s'installer sur un appareil sans NFC.
 
