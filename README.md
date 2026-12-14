@@ -39,7 +39,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
 SESSION_SECRET=GENERATE_A_RANDOM_SECRET_OF_AT_LEAST_32_CHARACTERS
-IDENTITY_FILES_BUCKET=identity-files
+IDENTITY_FILES_BUCKET=kelo-id-private
 ```
 
 Exécutez le schéma SQL fourni dans `supabase/schema.sql` depuis le SQL Editor de votre propre projet Supabase. Appliquez également les migrations SQL correspondant aux fonctionnalités que vous activez. Créez un bucket Storage privé et utilisez le même nom dans `IDENTITY_FILES_BUCKET`.
