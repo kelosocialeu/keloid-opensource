@@ -3,7 +3,6 @@ import { cookies, headers } from "next/headers";
 import KeloIdNavigation from "@/components/layout/KeloIdNavigation";
 import OrganizationVerificationShortcut from "@/components/OrganizationVerificationShortcut";
 import NfcVerificationShortcut from "@/components/NfcVerificationShortcut";
-import DownloadKeloIdAppPopup from "@/components/DownloadKeloIdAppPopup";
 import KeloIdLanguageProvider from "@/components/providers/KeloIdLanguageProvider";
 import KeloIdNotifications from "@/components/notifications/KeloIdNotifications";
 import LanguageSelector from "@/components/LanguageSelector";
@@ -47,7 +46,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {session && <KeloIdNavigation />}
             <OrganizationVerificationShortcut />
             <NfcVerificationShortcut />
-            <DownloadKeloIdAppPopup />
           </div>
           <LanguageSelector />
           <KeloIdNotifications />
