@@ -1,11 +1,73 @@
 import Link from "next/link";
-import { getSession, isAdminDid } from "@/lib/session";
+import { getSession } from "@/lib/session";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import styles from "./home.module.css";
-export const dynamic="force-dynamic";const KELO_ID_LOGO="https://kelosocial.sirv.com/logoid.png";
-function statusLabel(status?:string){if(status==="approved")return"Compte vérifié";if(status==="pending")return"Demande en attente";return"Vérification requise"}
-function PublicHome(){return <main className="landing-page"><header className="landing-nav"><Link href="/" className="landing-brand"><img src={KELO_ID_LOGO} alt="Logo Kelo ID" width={48} height={48}/><span>Kelo ID</span></Link><Link href="/login" className="btn primary">Connexion</Link></header><section className="landing-hero"><div className="landing-hero-copy"><p className="eyebrow dark">Votre identité numérique pour Kelo</p><h1>Vérifiez votre identité. Gardez le contrôle.</h1><p className="landing-lead">Kelo ID permet aux personnes et aux organisations de confirmer leur identité pour accéder aux services compatibles, notamment Kelo Social, avec un système pensé autour de la sécurité et de la minimisation des données.</p><div className="actions landing-actions"><Link href="/login" className="btn primary">Se connecter à Kelo ID</Link><Link href="/developers" className="btn secondary">Programme développeurs · 2027</Link><Link href="/terms" className="btn secondary">Conditions d’utilisation</Link></div></div><div className="landing-visual" aria-hidden="true"><div className="identity-card"><img src={KELO_ID_LOGO} alt="" width={76} height={76}/><div><strong>Kelo ID</strong><span>Identité vérifiée</span></div><div className="identity-lines"><i/><i/><i/></div><div className="identity-check">✓</div></div></div></section><section className="landing-section"><p className="eyebrow dark">Comment ça fonctionne</p><h2>Une vérification adaptée à votre situation</h2><div className="landing-cards"><article className="card"><span className="landing-number">01</span><h3>Personnes</h3><p className="muted">Des méthodes de vérification adaptées au pays et à l’appareil utilisé, avec des options manuelles et électroniques selon leur disponibilité.</p></article><article className="card"><span className="landing-number">02</span><h3>Organisations</h3><p className="muted">Entreprises, médias, associations, institutions et établissements d’enseignement peuvent disposer de procédures adaptées.</p></article><article className="card"><span className="landing-number">03</span><h3>Kelo Social</h3><p className="muted">Une fois la vérification effectuée, Kelo Social peut recevoir le statut nécessaire sans recevoir automatiquement vos documents d’identité.</p></article></div></section><section className="landing-trust"><div><p className="eyebrow">Pensé pour la confiance</p><h2>Vérifier sans transformer vos documents en profil public.</h2></div><p>Kelo ID est distinct de Kelo Social. Le service est conçu pour limiter les informations transmises aux services compatibles au strict nécessaire pour connaître le résultat ou le statut d’une vérification.</p></section><footer className="landing-footer"><div className="landing-brand"><img src={KELO_ID_LOGO} alt="Logo Kelo ID" width={38} height={38}/><span>Kelo ID</span></div><nav aria-label="Informations légales"><Link href="/terms">Conditions d’utilisation</Link><Link href="/privacy">Confidentialité & RGPD</Link><Link href="/verification-policy">Politique de vérification</Link><Link href="/identity-data-policy">Données d’identité</Link><Link href="/automated-decisions-policy">Décisions automatisées & IA</Link><Link href="/legal-notice">Mentions légales</Link><a href="mailto:contact@kelo-id.eu">Contact</a></nav><p>© 2026 Kelo ID · Belgique</p></footer></main>}
-export default async function HomePage(){const session=getSession();if(!session)return <PublicHome/>;const supabase=getSupabaseAdmin();const{data:profile}=await supabase.from("kelo_id_profiles").select("verification_status, verified_at, kelo_social_linked_at, verification_source").eq("did",session.did).maybeSingle();const status=profile?.verification_status||"not_started";if(status==="not_started"||status==="rejected")return <main className={styles.page}><header className={styles.nav}><div className={styles.brand}><img src={KELO_ID_LOGO} alt="Logo Kelo ID" width={48} height={48}/><span>Kelo ID</span></div><form action="/api/auth/logout" method="post"><button className="btn secondary" type="submit">Déconnexion</button></form></header><section className={`${styles.hero} ${styles.compact}`}><div className={styles.copy}><p className={styles.eyebrow}>@{session.handle}</p><h1 className={styles.title}>Votre vérification peut commencer.</h1><p className={styles.lead}>Votre compte Kelo ID est connecté. Lancez la procédure pour obtenir votre statut de vérification.</p><div className={styles.actions}><Link href="/verify" className="btn primary">Commencer la vérification</Link></div></div></section></main>;
-const admin=isAdminDid(session.did);return <main className="dashboard-page dashboard-page-v2"><header className="dashboard-header dashboard-header-v2"><div className="dashboard-identity"><img src={KELO_ID_LOGO} alt="Logo Kelo ID" width={52} height={52}/><div><p className="eyebrow dark">Kelo ID</p><p className="account-handle">@{session.handle}</p></div></div><form action="/api/auth/logout" method="post"><button className="btn secondary" type="submit">Déconnexion</button></form></header>
-<section className="dashboard-overview"><div><span className={`status ${status}`}>{statusLabel(status)}</span><h1>{status==="approved"?"Votre identité est prête.":"Votre identité Kelo"}</h1><p>Votre statut est associé à votre DID AT Protocol et vous suit sur tous vos appareils.</p></div><div className="dashboard-overview-mark"><span>✓</span></div></section>
-<div className="dashboard-grid dashboard-grid-v2">{status==="pending"&&<section className="card dashboard-main-card"><span className="status pending">Demande en attente</span><h2>Votre dossier est en cours d’examen</h2><p className="muted">Un administrateur Kelo Social examinera votre demande. Le résultat apparaîtra automatiquement ici.</p></section>}{status==="approved"&&<><section className="card dashboard-main-card dashboard-qr-card"><div className="dashboard-card-icon">⌗</div><div><p className="dashboard-card-kicker">Connexion rapide</p><h2>Se connecter à Kelo Social</h2><p className="muted">Affichez le QR Kelo ID sur Kelo Social puis scannez-le ici. Aucun mot de passe ni confirmation supplémentaire.</p></div><Link href="/scan" className="btn primary full">Scanner le QR de connexion</Link></section><section className="card dashboard-side-card"><div className="dashboard-card-icon small">✓</div><h2>Vérification liée</h2>{profile?.verification_source==="kelo-social-team"?<><p className="success-panel">Votre compte a été vérifié par l’équipe Kelo Social. Le statut est synchronisé avec Kelo ID.</p><p className="hint">Aucun code Kelo ID ni nouvelle liaison n’est nécessaire.</p></>:!profile?.kelo_social_linked_at?<><p className="muted">Liez une fois votre vérification à Kelo Social.</p><div className="dashboard-stack"><Link href="/link" className="btn primary">Obtenir un code</Link><Link href="/scan" className="btn secondary">Scanner un QR</Link></div></>:<><p className="success-panel">Kelo Social est débloqué pour ce DID.</p><p className="hint">Aucune nouvelle vérification n’est nécessaire.</p></>}</section></>}{admin&&<section className="card dashboard-side-card dashboard-admin-card"><p className="dashboard-card-kicker">Gestion</p><h2>Administration</h2><p className="muted">Demandes, comptes vérifiés et dossiers administratifs.</p><Link href="/admin" className="btn primary full">Ouvrir l’administration</Link></section>}<section className="card dashboard-legal-card"><div><p className="dashboard-card-kicker">Informations</p><h2>Documents et confidentialité</h2><p className="muted">Retrouvez les règles de Kelo ID sans encombrer votre espace principal.</p></div><div className="dashboard-legal-links"><Link href="/terms">Conditions</Link><Link href="/privacy">Confidentialité</Link><Link href="/verification-policy">Vérification</Link><Link href="/identity-data-policy">Données d’identité</Link><Link href="/legal-notice">Mentions légales</Link></div></section></div></main>}
+
+export const dynamic = "force-dynamic";
+
+function statusLabel(status?: string) {
+  if (status === "approved") return "Compte vérifié";
+  if (status === "pending") return "Demande en attente";
+  return "Vérification requise";
+}
+
+function PublicHome() {
+  return (
+    <main className="landing-page">
+      <header className="landing-nav">
+        <Link href="/" className="landing-brand"><span>Identity</span></Link>
+        <Link href="/login" className="btn primary">Connexion</Link>
+      </header>
+      <section className="landing-hero">
+        <div className="landing-hero-copy">
+          <p className="eyebrow dark">Identité numérique ouverte</p>
+          <h1>Vérifiez votre identité. Gardez le contrôle.</h1>
+          <p className="landing-lead">Une application open source de vérification d’identité et de connexion AT Protocol. Configurez votre propre infrastructure et vos propres services.</p>
+          <div className="actions landing-actions"><Link href="/login" className="btn primary">Se connecter</Link></div>
+        </div>
+        <div className="landing-visual" aria-hidden="true"><div className="identity-card"><div><strong>Identity</strong><span>Identité vérifiée</span></div><div className="identity-lines"><i/><i/><i/></div><div className="identity-check">✓</div></div></div>
+      </section>
+      <section className="landing-section">
+        <p className="eyebrow dark">Fonctionnalités</p><h2>Une vérification adaptée à votre situation</h2>
+        <div className="landing-cards">
+          <article className="card"><span className="landing-number">01</span><h3>Personnes</h3><p className="muted">Méthodes de vérification manuelles et électroniques selon les modules configurés.</p></article>
+          <article className="card"><span className="landing-number">02</span><h3>Organisations</h3><p className="muted">Parcours de vérification pour les organisations, selon la configuration de l’instance.</p></article>
+          <article className="card"><span className="landing-number">03</span><h3>AT Protocol</h3><p className="muted">Connexion avec un compte AT Protocol et gestion d’une session sécurisée.</p></article>
+        </div>
+      </section>
+      <footer className="landing-footer"><p>Projet open source indépendant. Configurez vos propres services.</p></footer>
+    </main>
+  );
+}
+
+export default async function HomePage() {
+  const session = getSession();
+  if (!session) return <PublicHome />;
+
+  const supabase = getSupabaseAdmin();
+  const { data: profile } = await supabase.from("kelo_id_profiles")
+    .select("verification_status, verified_at, kelo_social_linked_at, verification_source")
+    .eq("did", session.did).maybeSingle();
+  const status = profile?.verification_status || "not_started";
+
+  return (
+    <main className="dashboard-page dashboard-page-v2">
+      <header className="dashboard-header dashboard-header-v2">
+        <div className="dashboard-identity"><div><p className="eyebrow dark">Identity</p><p className="account-handle">@{session.handle}</p></div></div>
+        <form action="/api/auth/logout" method="post"><button className="btn secondary" type="submit">Déconnexion</button></form>
+      </header>
+      <section className="dashboard-overview">
+        <div><span className={`status ${status}`}>{statusLabel(status)}</span><h1>{status === "approved" ? "Votre identité est prête." : "Votre identité numérique"}</h1><p>Votre statut est associé à votre DID AT Protocol.</p></div>
+        <div className="dashboard-overview-mark"><span>✓</span></div>
+      </section>
+      <div className="dashboard-grid dashboard-grid-v2">
+        {status === "pending" && <section className="card dashboard-main-card"><span className="status pending">Demande en attente</span><h2>Votre dossier est en cours d’examen</h2><p className="muted">Votre demande sera mise à jour lorsque la vérification sera terminée.</p></section>}
+        {(status === "not_started" || status === "rejected") && <section className="card dashboard-main-card"><h2>Commencer la vérification</h2><p className="muted">Choisissez une méthode de vérification disponible.</p><Link href="/verify" className="btn primary">Commencer</Link></section>}
+        {status === "approved" && <>
+          <section className="card dashboard-main-card dashboard-qr-card"><div className="dashboard-card-icon">⌗</div><div><p className="dashboard-card-kicker">Connexion rapide</p><h2>Connexion par QR code</h2><p className="muted">Scannez un QR code compatible pour autoriser une connexion.</p></div><Link href="/scan" className="btn primary full">Scanner un QR code</Link></section>
+          <section className="card dashboard-side-card"><div className="dashboard-card-icon small">✓</div><h2>Statut vérifié</h2><p className="success-panel">Votre compte est vérifié sur cette instance.</p></section>
+        </>}
+      </div>
+    </main>
+  );
+}
