@@ -25,8 +25,8 @@ import org.json.JSONObject
 
 class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     companion object {
-        private const val KELO_ID_URL = "https://kelo-id.eu/"
-        private val ALLOWED_HOSTS = setOf("kelo-id.eu", "www.kelo-id.eu")
+        private val IDENTITY_URL = BuildConfig.IDENTITY_BASE_URL.trimEnd('/') + "/"
+        private val ALLOWED_HOSTS = setOfNotNull(Uri.parse(IDENTITY_URL).host?.lowercase())
         private val SUPPORTED_ISSUER_COUNTRIES = setOf("BE", "FR", "IT", "NL", "ES", "DE", "PT")
     }
 
@@ -62,7 +62,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
             allowFileAccess = false
             allowContentAccess = false
             mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            userAgentString = "$userAgentString KeloIDAndroid/1.3"
+            userAgentString = "$userAgentString IdentityAndroid/1.0"
         }
 
         webView.addJavascriptInterface(KeloNfcJavascriptBridge(), "KeloNativeNfc")
@@ -83,7 +83,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
             }
         }
 
-        webView.loadUrl(KELO_ID_URL)
+        webView.loadUrl(IDENTITY_URL)
     }
 
     override fun onResume() {
