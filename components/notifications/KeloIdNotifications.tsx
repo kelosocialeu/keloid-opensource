@@ -81,7 +81,7 @@ export default function KeloIdNotifications() {
       if (window.KeloAndroidNotifications) {
         window.KeloAndroidNotifications.notify(newest.title, newest.body, newest.url);
       } else if (permission === "granted") {
-        const notification = new Notification(newest.title, { body: newest.body, icon: "https://kelosocial.sirv.com/logoid.png", tag: `kelo-id-${newest.id}` });
+        const notification = new Notification(newest.title, { body: newest.body, tag: `identity-${newest.id}` });
         notification.onclick = () => { window.focus(); if (newest.url) window.location.href = newest.url; };
       }
     }
