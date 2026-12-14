@@ -1,0 +1,432 @@
+.desktopNav {
+  display: none;
+}
+
+.mobileNav {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: max(44px, calc(env(safe-area-inset-bottom) + 30px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+  width: min(calc(100vw - 24px), 720px);
+  min-height: 72px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(247, 245, 255, 0.8));
+  box-shadow: 0 18px 55px rgba(46, 35, 97, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  isolation: isolate;
+}
+
+.mobileNav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(211, 67, 221, 0.12), transparent 32%),
+    radial-gradient(circle at 88% 90%, rgba(103, 87, 255, 0.13), transparent 34%);
+}
+
+.mobileNav :global(.kelo-id-nav-item),
+.mobileNav :global(.kelo-id-nav-form) {
+  min-width: 0;
+}
+
+.mobileNav :global(.kelo-id-nav-form) {
+  display: contents;
+}
+
+.mobileNav :global(.kelo-id-nav-item) {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #6b6d7d;
+  font-size: 0.64rem;
+  font-weight: 850;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mobileNav :global(.kelo-id-nav-item:hover),
+.mobileNav :global(.kelo-id-nav-item:focus-visible) {
+  background: rgba(103, 87, 255, 0.08);
+  color: var(--primary);
+  outline: none;
+}
+
+.mobileNav :global(.kelo-id-nav-item:active) {
+  transform: scale(0.94);
+}
+
+.mobileNav :global(.kelo-id-nav-item.active) {
+  color: var(--primary);
+  background: rgba(103, 87, 255, 0.1);
+}
+
+.mobileNav :global(.kelo-id-nav-item svg) {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  max-width: none;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.mobileNav :global(.kelo-id-nav-item span) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mobileNav :global(.kelo-id-scan-button) {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: -26px;
+  padding: 0;
+  border: 4px solid rgba(255, 255, 255, 0.96);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(103, 87, 255, 0.34);
+  font-size: 0.58rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mobileNav :global(.kelo-id-scan-button:hover),
+.mobileNav :global(.kelo-id-scan-button:focus-visible) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 38px rgba(103, 87, 255, 0.4);
+  outline: none;
+}
+
+.mobileNav :global(.kelo-id-scan-button:active) {
+  transform: scale(0.95);
+}
+
+.mobileNav :global(.kelo-id-scan-button svg) {
+  width: 25px !important;
+  height: 25px !important;
+  max-width: none;
+  fill: currentColor;
+}
+
+.mobileNav :global(.kelo-id-scan-button span) {
+  line-height: 1;
+}
+
+:global(.app):has(~ .mobileNav) {
+  padding-bottom: calc(132px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 430px) {
+  .mobileNav {
+    width: calc(100vw - 16px);
+    min-height: 68px;
+    bottom: max(42px, calc(env(safe-area-inset-bottom) + 28px));
+    gap: 1px;
+    padding: 7px 6px;
+    border-radius: 25px;
+  }
+
+  .mobileNav :global(.kelo-id-nav-item) {
+    height: 50px;
+    border-radius: 16px;
+    font-size: 0.58rem;
+  }
+
+  .mobileNav :global(.kelo-id-nav-item svg) {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .mobileNav :global(.kelo-id-scan-button) {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    margin-top: -24px;
+  }
+
+  .mobileNav :global(.kelo-id-scan-button svg) {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1179px) {
+  .mobileNav {
+    width: min(calc(100vw - 48px), 760px);
+    min-height: 80px;
+    bottom: max(46px, calc(env(safe-area-inset-bottom) + 32px));
+    padding: 10px 18px;
+    gap: 10px;
+    border-radius: 32px;
+  }
+
+  .mobileNav :global(.kelo-id-nav-item) {
+    height: 58px;
+    font-size: 0.7rem;
+  }
+
+  .mobileNav :global(.kelo-id-nav-item svg) {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .mobileNav :global(.kelo-id-scan-button) {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+    margin-top: -30px;
+  }
+
+  .mobileNav :global(.kelo-id-scan-button svg) {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+@media (min-width: 1180px) {
+  :global(.app):has(~ .desktopNav) {
+    padding-left: 304px;
+    padding-bottom: 0;
+  }
+
+  .mobileNav {
+    display: none !important;
+  }
+
+  .desktopNav {
+    position: fixed;
+    z-index: 120;
+    inset: 24px auto 24px 24px;
+    display: flex;
+    width: 256px;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(247, 245, 255, 0.88));
+    box-shadow: 0 24px 70px rgba(46, 35, 97, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 4px 18px;
+    border-bottom: 1px solid rgba(103, 87, 255, 0.09);
+  }
+
+  .brand img {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border-radius: 16px;
+    object-fit: contain;
+    box-shadow: 0 8px 20px rgba(103, 87, 255, 0.14);
+  }
+
+  .brand div {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .brand strong {
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand span {
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 700;
+  }
+
+  .desktopSectionLabel {
+    margin: 22px 10px 9px;
+    color: #9294a5;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .desktopLinks {
+    display: grid;
+    gap: 7px;
+  }
+
+  .desktopItem {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 17px;
+    background: transparent;
+    color: #575a6c;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .desktopItem:hover,
+  .desktopItem:focus-visible {
+    transform: translateX(3px);
+    background: rgba(103, 87, 255, 0.07);
+    color: var(--primary);
+    outline: none;
+  }
+
+  .desktopItem.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    box-shadow: 0 10px 25px rgba(103, 87, 255, 0.23);
+  }
+
+  .icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(103, 87, 255, 0.08);
+    color: var(--primary);
+  }
+
+  .desktopItem.active .icon {
+    background: rgba(255, 255, 255, 0.17);
+    color: #fff;
+  }
+
+  .icon svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+  }
+
+  .scanItem:not(.active) .icon {
+    background: linear-gradient(135deg, rgba(103, 87, 255, 0.13), rgba(211, 67, 221, 0.12));
+  }
+
+  .desktopFooter {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(103, 87, 255, 0.09);
+  }
+
+  .securityNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px;
+    border-radius: 16px;
+    background: rgba(103, 87, 255, 0.055);
+  }
+
+  .securityDot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 auto;
+    margin-top: 5px;
+    border-radius: 999px;
+    background: #18a875;
+    box-shadow: 0 0 0 4px rgba(24, 168, 117, 0.1);
+  }
+
+  .securityNote div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .securityNote strong {
+    font-size: 0.76rem;
+  }
+
+  .securityNote small {
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .logoutButton {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 15px;
+    background: #f1f2f7;
+    color: #5f6271;
+    font-size: 0.82rem;
+    font-weight: 850;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .logoutButton:hover {
+    background: #ffe9ee;
+    color: #b62848;
+  }
+
+  .logoutButton svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+  }
+}
+
+@media (min-width: 1500px) {
+  :global(.app):has(~ .desktopNav) {
+    padding-left: 328px;
+  }
+
+  .desktopNav {
+    left: 32px;
+    width: 272px;
+  }
+}
