@@ -7,18 +7,15 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 export const dynamic = "force-dynamic";
 
 function validateReturnTo(value: string): string {
-  const configuredOrigin = (process.env.KELO_SOCIAL_URL || "https://kelosocial.eu").replace(/\/$/, "");
-  const allowedOrigins = new Set([
-    configuredOrigin,
-    "https://kelosocial.eu",
-    "https://www.kelosocial.eu",
-  ]);
+  const configuredOrigin = (process.env.KELO_SOCIAL_URL || "").replace(/\/$/, "");
+  if (!configuredOrigin) throw new Error("External integration is not configured on this instance.");
+  const allowedOrigins = new Set([configuredOrigin]);
 
   let url: URL;
   try {
     url = new URL(value);
   } catch {
-    throw new Error("Adresse de retour Kelo Social invalide.");
+    throw new Error("Adresse de retour externe invalide.");
   }
 
   if (!allowedOrigins.has(url.origin)) {
@@ -26,7 +23,7 @@ function validateReturnTo(value: string): string {
   }
 
   if (url.pathname !== "/kelo-id/callback") {
-    throw new Error("Page de retour Kelo Social invalide.");
+    throw new Error("Page de retour externe invalide.");
   }
 
   return url.toString();
@@ -69,16 +66,9 @@ export default async function AuthorizePage({
   return (
     <main className="content grid">
       <section className="hero">
-        <img
-          src="https://kelosocial.sirv.com/logoid.png"
-          alt="Kelo ID"
-          style={{ width: 88, height: 88, objectFit: "contain", marginBottom: 16 }}
-        />
-        <p className="eyebrow">Kelo ID</p>
-        <h1>Connexion à Kelo Social</h1>
-        <p>
-          Autorisez la connexion sur cet appareil. Votre mot de passe n’est jamais transmis à Kelo Social.
-        </p>
+        <p className="eyebrow">Identity · Open source</p>
+        <h1>Autoriser une connexion externe</h1>
+        <p>Autorisez la connexion sur cet appareil. Votre mot de passe AT Protocol n’est jamais transmis au service externe.</p>
       </section>
 
       <KeloSocialAuthorizeClient
