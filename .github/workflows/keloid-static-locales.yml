@@ -1,4 +1,4 @@
-name: Kelo ID static interface locales
+name: Identity Open Source static interface locales
 
 on:
   push:
@@ -49,7 +49,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No locale changes to commit."
           else
-            git commit -m "Update Kelo ID static interface locales"
+            git commit -m "Update Identity Open Source static interface locales"
             git push origin HEAD:main
           fi
 
