@@ -12,13 +12,13 @@ function getPdsConfig() {
   const parsed = new URL(baseUrl);
   if (
     parsed.protocol !== "https:" ||
-    parsed.hostname !== "pds.kelosocial.eu" ||
+    !parsed.hostname ||
     parsed.username ||
     parsed.password ||
     parsed.search ||
     parsed.hash
   ) {
-    throw new Error("L’adresse de Kelo PDS configurée n’est pas autorisée.");
+    throw new Error("L’adresse HTTPS du PDS configuré n’est pas valide.");
   }
 
   return { baseUrl: parsed.origin, apiKey };
