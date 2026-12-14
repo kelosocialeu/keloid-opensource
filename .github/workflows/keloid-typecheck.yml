@@ -1,0 +1,37 @@
+name: Kelo ID TypeScript validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**/*.tsx"
+      - "app/**/*.ts"
+      - "lib/**/*.ts"
+      - "components/**/*.tsx"
+      - "package.json"
+      - "tsconfig.json"
+      - ".github/workflows/keloid-typecheck.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**/*.tsx"
+      - "app/**/*.ts"
+      - "lib/**/*.ts"
+      - "components/**/*.tsx"
+      - "package.json"
+      - "tsconfig.json"
+      - ".github/workflows/keloid-typecheck.yml"
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Check TypeScript
+        run: npx tsc --noEmit
