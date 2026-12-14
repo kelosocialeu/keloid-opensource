@@ -330,16 +330,15 @@ export default function ScanPage() {
     <main className={styles["scan-page"]}>
       <header className={styles["scan-topbar"]}>
         <Link href="/" className={styles["scan-brand"]}>
-          <img src="https://kelosocial.sirv.com/logoid.png" alt="" />
-          <span>Kelo ID</span>
+          <span>Identity</span>
         </Link>
         <Link href="/" className={styles["scan-back"]}>← Mon espace</Link>
       </header>
 
       <section className={styles["scan-heading"]}>
         <span className={styles["scan-kicker"]}>Scanner sécurisé</span>
-        <h1>Scannez avec Kelo ID</h1>
-        <p>Scannez les QR codes de Kelo Social ou de Kelo PDS. Pour une connexion à Kelo PDS, les informations de l’application s’affichent et vous devez confirmer explicitement avec « Autoriser ».</p>
+        <h1>Scannez un QR code</h1>
+        <p>Scannez les QR codes des services externes configurés, comme Kelo Social ou Kelo PDS. Pour une connexion à Kelo PDS, les informations de l’application s’affichent et vous devez confirmer explicitement avec « Autoriser ».</p>
       </section>
 
       <section className={styles["scan-card"]}>
