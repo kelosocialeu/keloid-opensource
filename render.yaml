@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kelo-id
+    name: identity-opensource
     runtime: node
     plan: free
     branch: main
@@ -12,4 +12,4 @@ services:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
-        value: 22.23.4
+        value: 24.12.0
